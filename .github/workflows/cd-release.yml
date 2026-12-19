@@ -21,7 +21,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/fabiotessaro/ci:1ca35f6b7863
+      image: ghcr.io/fabiotessaro/ci:a2838618a232
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
