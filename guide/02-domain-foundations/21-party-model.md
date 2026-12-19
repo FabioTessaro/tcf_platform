@@ -44,7 +44,8 @@ in a sales app).
 - `DOM-PTY-010` Sanctions screening SHOULD be provided through the `party_screening` capability;
   the core fallback records "not screened". Business transactions with a party SHOULD check the
   screening status through the sdk.
-- `DOM-PTY-011` Admins SHOULD be able to add Party Types and Identifier Types without a release.
+- `DOM-PTY-011` Admins SHOULD be able to add Party Types and Identifier Types without a release,
+  through a feature app's screens, usually `<governance-app>`'s (SYS-APP-003, SYS-APP-010).
 
 ## Extension points
 

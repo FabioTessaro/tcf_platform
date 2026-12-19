@@ -46,6 +46,7 @@ Every chapter follows this order (sections may be omitted when empty):
 | `<feature-app>` | Any feature app (HR, QMS, PLM, ERP, MES, ...) |
 | `<site-app>` | The public website app |
 | `<ims-app>` | The integrated-management-system foundation app (**PENDING**, see open decisions) |
+| `<governance-app>` | The feature app with the administration and audit screens ([SYS-APP-010](../01-system/11-app-kinds-and-dependencies.md)) |
 | `<app>` | Any of the above |
 | `<feature>` | A feature (vertical slice) inside an app |
 | `<storage-class>` | A logical file storage class (see [20-backend/208-files](../20-backend/208-files.md)) |

@@ -10,7 +10,9 @@
 | **Site app** (`<site-app>`) | The public website app. Not part of the Vue build |
 | **Feature / slice** | A vertical unit of one app: a frontend feature folder plus a backend Frappe module with the same name |
 | **Portal** | The single Vue application served by the core app under the portal path |
-| **Desk** | Frappe's built-in admin UI (`/app`). Owned by Frappe |
+| **Desk** | Frappe's built-in admin UI (`/desk`; `/app` redirects there). Owned by Frappe; open only to users with a Desk role (SYS-ACC-008) |
+| **Portal shell** | Core's own screens: sign-in and password pages, launcher, account menu, error pages, shell feedback (SYS-APP-003) |
+| **Desk role** | A role an installed app gives Desk screens, listed in its `desk_roles` hook (SYS-ACC-008) |
 | **sdk (frontend)** | `<core-app>/frontend/src/sdk`: the TypeScript contract feature apps use |
 | **sdk (backend)** | `<core-app>.sdk`: the Python contract feature apps use |
 | **Public surface** | The only modules other code may import from: a frontend feature's `index.ts`, a backend app's `<app>.interface`, the sdks |

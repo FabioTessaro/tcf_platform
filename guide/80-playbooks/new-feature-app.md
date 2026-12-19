@@ -10,6 +10,10 @@
 4. Register in the launcher: `portal_apps` hook (`CT-REG-*`) and `frontend/manifest.ts` with the
    same id (`CT-REG-003`); list icons in `frontend/icons.json` (`FE-ICON-002`); add app-wide
    locales (`FE-I18N-004`) and optional app-scoped styles (`FE-STY-005`).
+4a. If the app gives a role Desk screens (workspace, reports), list that role in `desk_roles`
+   (`SYS-ACC-008`); roles for employees carry Desk access, roles for external users never
+   (`SEC-MOD-007`). Screens for core's primitives and services belong here, not in core
+   (`SYS-APP-003`, `SYS-APP-010`).
 5. Create Party Types the app needs as fixtures (`DOM-PTY-004`) and profile doctypes if needed
    (`DOM-PTY-005`).
 6. Build features with [new-feature](new-feature.md).

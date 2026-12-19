@@ -46,7 +46,9 @@ Frappe's Version doctype is kept for Desk history but is **not** the audit trail
   (e.g. Italian Workers' Statute art. 4): purposes MUST be documented, and audit data MUST NOT be
   used for performance monitoring.
 - `SEC-AUD-011` Auditors MUST have read-only reports and exports (filter by record, user, period,
-  category) without System Manager rights (role `Auditor`).
+  category) without System Manager rights (role `Auditor`). Core provides the data and the
+  role; the reports are a feature app's screens, usually `<governance-app>`'s (SYS-APP-003,
+  SYS-APP-010, FND-CONF-007).
 
 ## Defaults
 
