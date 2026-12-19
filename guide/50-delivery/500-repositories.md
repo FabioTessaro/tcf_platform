@@ -6,8 +6,8 @@
 |---|---|
 | `<core-app>` | Core app (backend, frontend toolchain, sdks) |
 | One per feature app, foundation app and site app | That app |
-| **`platform`** | `platform.lock`, production `Dockerfile`, production and e2e compose files, CI pipeline scripts and reusable workflow definitions, the CI image definition, platform contract checks, release notes, **this architecture guide** once moved there (see open decisions) |
-| Development environment (this repository) | Dev bootstrap scripts; reads the same app list and versions |
+| **`platform`** | `platform.lock`, production `Dockerfile`, production and e2e compose files, CI pipeline scripts and reusable workflow definitions, the CI image definition, platform contract checks, release notes, **this architecture guide** (`guide/`, published as a website), the ADRs of guide changes |
+| Development environment | Dev bootstrap scripts; reads the same app list and versions, and the guide from the `platform` checkout |
 
 ## `platform.lock`
 

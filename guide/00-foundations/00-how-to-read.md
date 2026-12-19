@@ -36,7 +36,7 @@ Every chapter follows this order (sections may be omitted when empty):
 5. **Rationale**: why.
 6. **Verification**: which check enforces each rule (lint, test, CI step, or *manual review*).
 7. **Examples**: non-normative.
-8. **Compliance links**: norm clauses supported (feeds [70-compliance-framework](../70-compliance-framework/)).
+8. **Compliance links**: norm clauses supported (feeds [70-compliance-framework](../70-compliance-framework/700-norms-register.md)).
 
 ## Placeholders
 

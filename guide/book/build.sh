@@ -5,7 +5,7 @@
 # Requirements: python3 and Docker. Pandoc and LaTeX run inside the official
 # pandoc/extra image, so nothing is installed on the host.
 #
-# Usage: architecture/book/build.sh            → architecture/book/dist/
+# Usage: guide/book/build.sh (or `just book`)   → guide/book/dist/
 set -euo pipefail
 
 PANDOC_IMAGE="pandoc/extra:3.7"

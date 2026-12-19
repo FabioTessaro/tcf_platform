@@ -6,7 +6,8 @@
 - every relative link between Markdown files points to an existing file.
 
 Usage: check_guide.py [GUIDE_DIR [EXTRA_MARKDOWN ...]]
-       (defaults: architecture/ and README.md, relative to the repository root)
+       (defaults: the guide this script belongs to, plus the repository's
+       README.md and docs/**/*.md, which cite rule IDs too)
 Exit code 1 when a problem is found.
 """
 
@@ -24,8 +25,11 @@ LINK = re.compile(r"\]\(([^)#\s]+)(#[^)]*)?\)")
 
 def main() -> int:
     repo = Path(__file__).resolve().parents[2]
-    guide = Path(sys.argv[1]) if len(sys.argv) > 1 else repo / "architecture"
-    extra = [Path(p) for p in sys.argv[2:]] or [repo / "README.md"]
+    guide = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else repo / "guide"
+    extra = [Path(p).resolve() for p in sys.argv[2:]] or [
+        repo / "README.md",
+        *sorted((repo / "docs").rglob("*.md")),
+    ]
     files = sorted(p for p in guide.rglob("*.md") if "dist" not in p.parts) + extra
 
     defined: dict[str, list[str]] = defaultdict(list)

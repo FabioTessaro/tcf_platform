@@ -1,6 +1,6 @@
 # Platform Architecture Guide
 
-**Status:** authoritative · **Guide version:** 2.2.0 · **Applies to:** Frappe 16, Python 3.14, Node ≥ 24
+**Status:** authoritative · **Guide version:** 2.3.0 · **Applies to:** Frappe 16, Python 3.14, Node ≥ 24
 
 This guide is the **single source of truth** for the architecture of the multi-app
 Frappe platform: the core app, every feature app, the public website app, the
@@ -47,19 +47,19 @@ includes (removed from the repository; available in git history).
 
 | Part | Folder | Governs |
 |---|---|---|
-| 0 | [00-foundations](00-foundations/) | How to read, glossary, governance, conformance |
-| 1 | [01-system](01-system/) | App kinds, dependency tiers, access model, request lifecycle |
-| 2 | [02-domain-foundations](02-domain-foundations/) | Core primitives, Party model, capabilities, classification, settings |
-| 3 | [03-contracts](03-contracts/) | What frontend and backend agree on: errors, generated artifacts, boot data, registry, realtime, search API |
-| 10 | [10-frontend](10-frontend/) | Vue portal: composition, structure, shell, sdk, client, styling, typography, fonts, icons, i18n, caching |
-| 20 | [20-backend](20-backend/) | Python apps: slices, layers, sdk, inter-app rules, API surfaces, i18n, data, async, files, workflows, search |
-| 30 | [30-security-and-compliance](30-security-and-compliance/) | Security model, baseline, audit, e-signatures, records, privacy, observability, rate limits, SBOM, incidents |
-| 40 | [40-testing](40-testing/) | Strategy, frontend, backend, contract and e2e tests, test data |
-| 50 | [50-delivery](50-delivery/) | Repositories, CI, releases, CD, toolchain |
-| 60 | [60-operations](60-operations/) | Environments, backup and restore, runbooks |
-| 70 | [70-compliance-framework](70-compliance-framework/) | Norms register, management-system model, traceability matrix, coverage roadmap |
-| 80 | [80-playbooks](80-playbooks/) | Step-by-step procedures for common changes |
-| 90 | [90-appendices](90-appendices/) | ADR template, reference deployment, open decisions, logging explained |
+| 0 | [00-foundations](00-foundations/00-how-to-read.md) | How to read, glossary, governance, conformance |
+| 1 | [01-system](01-system/10-overview.md) | App kinds, dependency tiers, access model, request lifecycle |
+| 2 | [02-domain-foundations](02-domain-foundations/20-core-primitives.md) | Core primitives, Party model, capabilities, classification, settings |
+| 3 | [03-contracts](03-contracts/30-error-catalog.md) | What frontend and backend agree on: errors, generated artifacts, boot data, registry, realtime, search API |
+| 10 | [10-frontend](10-frontend/100-composition.md) | Vue portal: composition, structure, shell, sdk, client, styling, typography, fonts, icons, i18n, caching |
+| 20 | [20-backend](20-backend/200-app-and-slice-structure.md) | Python apps: slices, layers, sdk, inter-app rules, API surfaces, i18n, data, async, files, workflows, search |
+| 30 | [30-security-and-compliance](30-security-and-compliance/300-security-model.md) | Security model, baseline, audit, e-signatures, records, privacy, observability, rate limits, SBOM, incidents |
+| 40 | [40-testing](40-testing/400-strategy.md) | Strategy, frontend, backend, contract and e2e tests, test data |
+| 50 | [50-delivery](50-delivery/500-repositories.md) | Repositories, CI, releases, CD, toolchain |
+| 60 | [60-operations](60-operations/600-environments.md) | Environments, backup and restore, runbooks |
+| 70 | [70-compliance-framework](70-compliance-framework/700-norms-register.md) | Norms register, management-system model, traceability matrix, coverage roadmap |
+| 80 | [80-playbooks](80-playbooks/covering-a-new-norm.md) | Step-by-step procedures for common changes |
+| 90 | [90-appendices](90-appendices/adr-template.md) | ADR template, reference deployment, open decisions, logging explained |
 
 ## Recommended reading order
 
@@ -67,13 +67,21 @@ includes (removed from the repository; available in git history).
 `30` → `40` → `50`. Playbooks (`80`) are the entry point for routine changes; each step links
 back to the rules it applies.
 
+## Where it lives
+
+The guide is kept in the `platform` repository under `guide/`, with its history; changes go
+through pull requests there, with their ADRs in that repository's `docs/adr/`
+([FND-GOV-010](00-foundations/02-governance.md)). Every released version is tagged
+`guide-vX.Y.Z`. The website, built from these files with MkDocs, is published on the GitHub
+Pages site of the `platform` repository; `just docs-serve` there shows it locally.
+
 ## Book version (PDF and EPUB)
 
 The guide can be built as a book: an A4 PDF for screens and printing, and an EPUB for Kindle
 (via *Send to Kindle*) and other e-readers.
 
 ```bash
-architecture/book/build.sh     # → architecture/book/dist/Platform-Architecture-Guide.{pdf,epub}
+just book     # in the platform repository → guide/book/dist/Platform-Architecture-Guide.{pdf,epub}
 ```
 
 It needs only `python3` and Docker (pandoc and LaTeX run in the `pandoc/extra` image). The book
