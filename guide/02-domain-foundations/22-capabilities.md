@@ -11,7 +11,8 @@ dependencies with a fallback.
    pydantic models it exchanges, and a **fallback implementation**.
 2. A provider app registers an implementation in `hooks.py`:
    `provides_capabilities = {"<capability>": "<app>.interface.<module>.<Class>"}`.
-3. A consumer calls `capability("<capability>")` and receives the provider, or the fallback.
+3. A consumer calls `capability("<capability>")` and receives the provider, or the fallback when
+   no provider is installed or the installed one is not available on the site (DOM-CAP-021).
 4. The active capabilities are published in boot data so the portal can adapt its UI
    ([03-contracts/32-boot-data](../03-contracts/32-boot-data.md)).
 
@@ -38,7 +39,7 @@ dependencies with a fallback.
 | `competence_registry` | Query qualifications/competences of a user or person | "unknown" (no qualifications) |
 | `approver_resolver` | Resolve approvers for a document (e.g. reporting line) | Users holding a configured role |
 | `document_control` | Link records to controlled documents and their revisions | Not available |
-| `virus_scanner` | Scan a stored object | Not available ⇒ policies requiring a scan block access |
+| `virus_scanner` | Scan a stored object | Not available ⇒ policies requiring a scan block access; `async` files are released flagged as not scanned |
 | `semantic_search` | Platform search across all readable records ([20-backend/210-search](../20-backend/210-search.md)) | Keyword search over Frappe's global search index, with the same permission checks; Desk keeps Frappe's standard record search (BE-SRCH-043) |
 
 New capabilities are added to this table with the sdk change.
@@ -47,3 +48,6 @@ New capabilities are added to this table with the sdk change.
 
 - `DOM-CAP-020` Apps MAY propose new capabilities; the proposal is an sdk change plus an update of
   this catalogue.
+- `DOM-CAP-021` A provider MAY implement `available() -> bool`. When it returns `False` (for
+  example, the service it calls is not configured on the site), consumers receive the fallback as
+  if no provider were installed, and the capability is not published as active in boot data.

@@ -1,6 +1,6 @@
 # tcf_platform
 
-Targets Platform Architecture Guide 2.4.0.
+Targets Platform Architecture Guide 2.5.0.
 
 The **platform repository**: it defines what a platform release is and how it is
 built, checked, released and deployed (guide chapter 500). Apps live in their own

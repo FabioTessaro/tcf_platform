@@ -22,3 +22,4 @@ the guide, which lives here (rule `FND-GOV-010`). Template:
 | [0008](0008-logging-and-guide-candidates.md) | Logging levels and format, the development reset-link log, and the last guide candidates (formerly dev environment 0010) | accepted |
 | [0009](0009-guide-in-the-platform-repository.md) | The guide lives in the platform repository and is published as a website | accepted |
 | [0010](0010-core-builds-infrastructure-desk-gate.md) | Core builds the infrastructure, feature apps the screens; Desk is gated | accepted |
+| [0011](0011-file-storage-decisions.md) | Decisions from core's file storage | accepted |
