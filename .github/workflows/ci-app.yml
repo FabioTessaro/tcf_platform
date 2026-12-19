@@ -36,14 +36,44 @@ jobs:
         image: docker.io/redis:8.12.0-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483
       redis-queue:
         image: docker.io/redis:8.12.0-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483
+      # The virus_scanner provider's clamd (guide 208, the same image as compose/production.yml).
+      clamav:
+        image: docker.io/clamav/clamav:1.5.5@sha256:64e30c0bf976198024deb3dc6d5cfe2485fb969c0f73549ba0fdb364b9469614
+        options: >-
+          --health-cmd "clamdcheck.sh" --health-start-period 60s
+          --health-interval 10s --health-retries 30
     env:
       APPS_READ_TOKEN: ${{ secrets.APPS_READ_TOKEN }}
       CI_DB_HOST: mariadb
       CI_DB_ROOT_PASSWORD: ci-root
       CI_REDIS_CACHE: redis://redis-cache:6379
       CI_REDIS_QUEUE: redis://redis-queue:6379
+      CI_CLAMAV_HOST: clamav
+      CI_CLAMAV_PORT: "3310"
+      CI_SEAWEEDFS_ENDPOINT: http://127.0.0.1:8333
+      CI_SEAWEEDFS_ACCESS_KEY: ci-access
+      CI_SEAWEEDFS_SECRET_KEY: ci-secret-key
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+      # A service container cannot be given the `server -s3` command, so the
+      # release binary runs in the job: the version of compose/production.yml,
+      # checked against its SHA-256 (SEC-VULN-005). A version bump updates both.
+      - name: Object store (SeaweedFS, S3 API on 127.0.0.1:8333)
+        env:
+          SEAWEEDFS_VERSION: "4.55"
+          SEAWEEDFS_SHA256: f156c609eeaf9e5fcfeea33fd70411222005f83760aa95893c9d58eff006b45c
+        run: |
+          curl -fsSL -o /tmp/seaweedfs.tgz \
+            "https://github.com/seaweedfs/seaweedfs/releases/download/${SEAWEEDFS_VERSION}/linux_amd64.tar.gz"
+          echo "${SEAWEEDFS_SHA256}  /tmp/seaweedfs.tgz" | sha256sum -c -
+          tar -xzf /tmp/seaweedfs.tgz -C /usr/local/bin weed
+          mkdir -p /tmp/seaweedfs
+          # The S3 API accepts only these keys (SeaweedFS's admin identity from the environment).
+          AWS_ACCESS_KEY_ID="$CI_SEAWEEDFS_ACCESS_KEY" AWS_SECRET_ACCESS_KEY="$CI_SEAWEEDFS_SECRET_KEY" \
+            nohup weed server -s3 -dir=/tmp/seaweedfs -ip=127.0.0.1 -ip.bind=127.0.0.1 \
+            -master.telemetry=false >/tmp/seaweedfs.log 2>&1 &
+          for _ in $(seq 60); do curl -s -o /dev/null http://127.0.0.1:8333 && exit 0; sleep 1; done
+          cat /tmp/seaweedfs.log; exit 1
       - run: just ci
