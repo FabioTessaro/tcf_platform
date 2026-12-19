@@ -14,7 +14,7 @@ Declared in the app's `hooks.py`, validated by the sdk schema:
 | `id` | Unique app id, equal to the manifest id |
 | `title` | Translation key of the display title |
 | `icon` | Material Symbols name present in the icon union |
-| `route` | Base portal route (under the portal path, never `/app`) |
+| `route` | Base portal route (under the portal path, never `/desk` or `/app`) |
 | `roles` | Roles allowed to see the app |
 | `party_types` | Optional: Party Type codes; external users must be member of a party with one of them |
 | `requires_capabilities` | Optional: capabilities that must be active |

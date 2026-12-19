@@ -23,6 +23,12 @@ What it means for a repository to conform to this guide, and how it is shown.
   repository; until finished, the repository keeps declaring the previous version.
 - `FND-CONF-005` An app that is non-conforming MUST NOT be added to `platform.lock`
   (see [50-delivery/500-repositories](../50-delivery/500-repositories.md)).
+- `FND-CONF-007` A rule whose user-facing part belongs to a feature app
+  ([SYS-APP-003](../01-system/11-app-kinds-and-dependencies.md)), for example the auditors'
+  reports of SEC-AUD-011, is **delegated**: the repository that owns the infrastructure lists it in
+  `docs/conformance.md` (section *Delegated*) with the part it provides and the app that provides
+  the rest. A delegated rule does not keep that repository from conforming. It is open in the
+  `platform` repository's `docs/conformance.md` until the named app is in `platform.lock`.
 
 ## Defaults
 

@@ -25,6 +25,10 @@ The layered access-control model every app relies on.
   MUST be checked in `has_permission` via the sdk for doctypes that can hold such levels.
 - `SEC-MOD-005` Frontend role checks are UX only; hiding a route or menu item is never security.
 - `SEC-MOD-006` Permission bypasses follow [BE-LAY-004](../20-backend/201-layers.md).
+- `SEC-MOD-007` A role meant for employees MUST have Frappe's *Desk access* flag (`desk_access`),
+  because Frappe makes its holders System Users, the platform's internal users. The flag does not
+  open Desk: the Desk gate does ([SYS-ACC-008](../01-system/12-access-model.md)). A role meant for
+  external users MUST NOT have it (SEC-MOD-003).
 
 ## Request guard
 

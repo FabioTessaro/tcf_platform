@@ -9,7 +9,7 @@ are in [30-security-and-compliance/300-security-model](../30-security-and-compli
 
 | Population | Frappe user type | Desk | Portal | Scoping |
 |---|---|---|---|---|
-| Employees | System User | Allowed by role | Yes | Roles + document permissions |
+| Employees | System User | Only with a role an installed app gives Desk screens (SYS-ACC-008) | Yes | Roles + document permissions |
 | Supplier / customer contacts, applicants, other external parties | Website User | **Never** | Yes | Roles + **party scoping** |
 | Integration service accounts | Website User (API key) | Never | No (integration API only) | Party scoping + scopes |
 | Guests | — | No | Login pages only | Guest API and core's auth endpoints only |
@@ -23,7 +23,7 @@ are in [30-security-and-compliance/300-security-model](../30-security-and-compli
 | App launcher (portal root) | Session required |
 | Feature app pages | Session + role (and party type, when declared) allowed by the app's registration |
 | Unknown portal routes | Guests → login; logged-in users → 404 |
-| Desk (`/app`) | System Users only; owned by Frappe |
+| Desk (`/desk`; `/app` redirects there) | System Users with a Desk role (SYS-ACC-008); owned by Frappe |
 
 ## Rules
 
@@ -39,9 +39,15 @@ are in [30-security-and-compliance/300-security-model](../30-security-and-compli
   members of ([02-domain-foundations/21-party-model](../02-domain-foundations/21-party-model.md)).
 - `SYS-ACC-006` A central request guard MUST block Website Users from Frappe's generic endpoints
   outside an allowlist ([SEC-MOD-020](../30-security-and-compliance/300-security-model.md)).
-- `SYS-ACC-007` The portal path MUST NOT be `/app` (owned by Desk).
+- `SYS-ACC-007` The portal path MUST NOT be `/desk` or `/app` (owned by Desk).
+- `SYS-ACC-008` Desk MUST be closed to users with nothing to do there. An app lists in its
+  `hooks.py` the roles it gives Desk screens (`desk_roles`). Core's request guard sends a System
+  User who opens Desk to the portal unless they hold one of the installed apps' `desk_roles`, or
+  are System Manager or Administrator. This is an entry gate: permissions still decide what
+  anyone may read or change (SYS-PRIN-005).
 
 ## Verification
 
 Integration tests `login-wall`, `role-guard`; backend tests on the portal page controller and
-request guard; e2e journeys ([40-testing/404-e2e](../40-testing/404-e2e.md)).
+request guard (the Desk gate included); the `hooks_schema` contract test checks `desk_roles`;
+e2e journeys ([40-testing/404-e2e](../40-testing/404-e2e.md)).

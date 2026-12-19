@@ -8,9 +8,9 @@ Which kinds of apps exist, what each may own, and how apps may depend on each ot
 
 | Kind | Owns | Example |
 |---|---|---|
-| **Core** (`<core-app>`) | Portal shell, login, launcher, shared UI, design system, frontend and backend sdks, core primitives (Party, Audit Event, ...), platform services (files, audit, records, e-signature) | `<core-app>` |
+| **Core** (`<core-app>`) | Portal shell (sign-in, launcher, account menu, error pages, shell feedback), shared UI, design system, frontend and backend sdks, core primitives (Party, Audit Event, ...), platform services (files, audit, records, e-signature): their data, rules and enforcement, not their screens | `<core-app>` |
 | **Foundation app** | Business primitives shared by several feature apps | `<ims-app>` (**PENDING**) |
-| **Feature app** | Business features, their doctypes, APIs, views | HR, QMS, PLM, ERP, MES |
+| **Feature app** | Business features, their doctypes, APIs, views; the screens of core's primitives and services | HR, QMS, PLM, ERP, MES, `<governance-app>` |
 | **Site app** | Public website, guest API | `<site-app>` |
 
 ## Rules: naming
@@ -21,6 +21,28 @@ Which kinds of apps exist, what each may own, and how apps may depend on each ot
 - `SYS-APP-002` The core app's name is configurable per deployment; documentation and code
   outside the core app MUST refer to it only through the sdk import path, never by hard-coding
   assumptions about its business meaning.
+
+## Rules: what core shows
+
+Core builds the infrastructure; people work with it through feature apps.
+
+- `SYS-APP-003` Core's own screens MUST be limited to the **portal shell**: sign-in and password
+  pages, the launcher, the account menu (language, theme, preferences), error and not-found
+  pages, and the shell's feedback (reload prompt, connection banner). Every other screen, business
+  or the management of core's primitives and services (audit trail, parties and their reference
+  lists, classification levels, settings), MUST be provided by a feature app.
+- `SYS-APP-004` Core MUST NOT add curated Desk UI: no entry on Desk's apps screen
+  (`add_to_apps_screen`), no workspace, report, dashboard, number card or custom Desk page. Its
+  doctypes stay reachable through Frappe's own Desk pages as the System Manager's fallback, and
+  feature apps give them curated screens.
+
+## Defaults: what core shows
+
+- `SYS-APP-010` Administration and audit screens (the audit trail for auditors, reference lists
+  such as Party Types, Identifier Types and Classification Levels, platform settings) SHOULD be
+  provided by one feature app, `<governance-app>`. Business work on core's primitives (for example
+  parties, their contacts and relationships in a CRM) belongs to the business feature app
+  concerned.
 
 ## Rules: dependency tiers
 
@@ -60,6 +82,7 @@ Which kinds of apps exist, what each may own, and how apps may depend on each ot
 | Rule | Check |
 |---|---|
 | SYS-APP-001 | Platform contract test: app and module names |
+| SYS-APP-003, 004 | Manual review; core's `hooks.py` has no `add_to_apps_screen` and core ships no Workspace, Report, Dashboard or Page records |
 | SYS-DEP-002, 003 | `platform` CI: dependency-graph script |
 | SYS-DEP-004 | import-linter contracts in each app (level-1 CI) |
 | SYS-DEP-006 | Backend contract test: no Link to a non-required app's doctype in doctype JSON |
@@ -73,7 +96,7 @@ Which kinds of apps exist, what each may own, and how apps may depend on each ot
 | Login and session | Owns | Uses | Links to it |
 | Shared components, design system, typography, fonts, icons | Owns | Uses; may add app-local parts and app-themable tokens | Own styles; links to core's shared assets |
 | Backend sdk, capabilities registry, error catalog base | Owns | Uses, extends with own codes/capabilities | Uses |
-| Party, Audit Event, file pipeline, records, e-signature | Owns | Uses | Uses where relevant |
+| Party, Audit Event, file pipeline, records, e-signature | Owns data, rules and enforcement | Uses; feature apps provide their screens (SYS-APP-003) | Uses where relevant |
 | Business doctypes, APIs, permissions | Platform doctypes only | Owns | Public read-only endpoints |
 | Translations | Common + own | App-wide + own features | Own pages |
 | Tests | Runners, shared helpers, platform contracts | Own tests (run by core and CI) | Backend tests |
